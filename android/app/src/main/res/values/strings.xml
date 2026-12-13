@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KPSS İlan</string>
+
+    <string name="list_title">İlanlar</string>
+    <string name="preferences">Tercihler</string>
+    <string name="summary_no_il">İl seçilmedi</string>
+    <string name="summary_turkiye_geneli">Türkiye geneli</string>
+    <string name="summary_il_count">%d il</string>
+    <string name="summary_no_pt">Puan türü seçilmedi</string>
+    <string name="summary_pt">KPSS %s</string>
+    <string name="summary_pt_undefined">belirsiz</string>
+    <string name="no_selection_title">Tercihlerden il seçin</string>
+    <string name="no_selection_body">Hangi illerin ilanlarını görmek istediğinizi Tercihler bölümünden seçin.</string>
+    <string name="open_details">Ayrıntıları aç</string>
+    <string name="loading">Yükleniyor</string>
+    <string name="empty_title">Henüz ilan yok</string>
+    <string name="empty_body">Yeni bir ilan yayımlandığında burada görünecek ve bildirim alacaksınız.</string>
+    <string name="error_title">İlanlar yüklenemedi</string>
+    <string name="error_body">İnternet bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="retry">Tekrar dene</string>
+
+    <string name="notifications_off">Bildirimler kapalı</string>
+    <string name="notifications_enable">Aç</string>
+    <string name="dismiss">Kapat</string>
+
+    <string name="back">Geri</string>
+    <string name="detail_not_found_title">İlan bulunamadı</string>
+    <string name="detail_not_found_body">Bu ilan kaldırılmış veya henüz yayımlanmamış olabilir.</string>
+    <string name="detail_published">Yayın tarihi</string>
+    <string name="detail_deadline">Son başvuru</string>
+    <string name="detail_deadline_none">Belirtilmemiş</string>
+    <string name="detail_source">Kaynak</string>
+    <string name="detail_city">İl</string>
+    <string name="detail_pt">Puan türü</string>
+    <string name="detail_turkiye_geneli">Türkiye geneli</string>
+    <string name="detail_summary">Özet şartlar</string>
+    <string name="detail_summary_empty">Bu ilan için özet şart bilgisi bulunmuyor.</string>
+    <string name="open_official">Resmi ilana git</string>
+    <string name="open_failed">Bağlantı açılamadı</string>
+
+    <string name="deadline_expired">Süresi doldu</string>
+    <string name="deadline_today">Bugün son gün</string>
+    <string name="deadline_days_left">%d gün kaldı</string>
+    <string name="deadline_short">Son başvuru %s</string>
+
+    <string name="source_kariyerkapisi">Kariyer Kapısı</string>
+    <string name="source_iskur">İŞKUR</string>
+    <string name="source_resmigazete">Resmi Gazete</string>
+
+    <string name="notification_channel_name">Yeni İlanlar</string>
+    <string name="notification_channel_description">Tercihlerinize uygun yeni KPSS ilanları</string>
+    <string name="notification_default_title">Yeni KPSS ilanı</string>
+    <string name="notification_default_body">Yeni bir ilan yayımlandı.</string>
+
+    <string name="settings_title">Tercihler</string>
+    <string name="settings_il_title">İller</string>
+    <string name="settings_il_search">İl ara</string>
+    <string name="settings_il_none">Seçilmedi</string>
+    <string name="settings_il_hint">Bildirim almak için en az bir il seçin.</string>
+    <string name="settings_il_open">İller listesini aç</string>
+    <string name="settings_il_selected_section">Seçili</string>
+    <string name="settings_il_all_section">Tüm iller</string>
+    <string name="il_select">Seç</string>
+    <string name="il_deselect">Seçimi kaldır</string>
+    <string name="state_selected">Seçili</string>
+    <string name="state_not_selected">Seçili değil</string>
+    <string name="settings_il_limit">En fazla %d seçim yapabilirsiniz.</string>
+    <string name="settings_il_no_result">Eşleşen il yok</string>
+    <string name="settings_pt_title">KPSS puan türleri</string>
+    <string name="settings_pt_add_hint">Başka ekle (örn. P12)</string>
+    <string name="settings_pt_add">Ekle</string>
+    <string name="settings_pt_invalid">1 ile 999 arasında bir sayı girin.</string>
+    <string name="settings_pt_remove">%s kaldır</string>
+    <string name="settings_scope_title">Bildirim kapsamı</string>
+    <string name="settings_genel_title">Türkiye geneli ilanlar</string>
+    <string name="settings_genel_body">Tek bir ile bağlı olmayan ya da birçok ili kapsayan ilanlar.</string>
+    <string name="settings_belirsiz_title">Puan türü belirtilmemiş ilanlar</string>
+    <string name="settings_belirsiz_body">KPSS geçen ancak puan türü yazmayan ilanlar.</string>
+</resources>

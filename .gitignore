@@ -1,0 +1,56 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+secrets.h
+config_local.*
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+keystore.properties
+*serviceAccount*.json
+google-services.json
+GoogleService-Info.plist
+.firebaserc
+
+# OS and editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.iml
+*.swp
+*.log
+local.properties
+
+# Build and dependencies
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+.pio/
+*.o
+*.elf
+*.bin
+.gradle/
+.firebase/
+functions/lib/
+functions/coverage/
+apk/
+
+# Local tooling
+CLAUDE.md
+AGENTS.md
+.claude/
+.cursor/
+.cursorrules
+graphify-out/
+
+# Third-party reference material
+apple-style-guide.md

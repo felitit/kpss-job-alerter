@@ -1,0 +1,28 @@
+Bu proje kapsamında; Kariyer Kapısı, İŞKUR ve Resmî Gazete başta olmak üzere belirlenen kamu ilan portalları, Firebase Cloud Scheduler aracılığıyla 5 saatte bir tetiklenen sunucusuz (Firebase Cloud Functions) bir yazılım ile taranacaktır. Balıkesir ili sınırları içerisinde KPSS P94 puan türüyle personel alımı yapan kurum ve kuruluşlara ait yeni bir ilan tespit edildiğinde; ilanın temel bilgileri ayrıştırılarak Cloud Firestore veritabanına kaydedilecek ve Firebase Cloud Messaging (FCM) servisi üzerinden Android mobil uygulamasına anlık bildirim (push notification) olarak iletilecektir. Geliştirilecek Android uygulaması; kullanıcı arayüzü ve deneyiminde Apple-Style Design Guide (minimalist düzen, yüksek tipografik hiyerarşi, geniş negatif alan ve akıcı geçişler) prensiplerini esas alarak kullanıcının ilan detaylarına ve resmi başvuru bağlantısına en sade ve hızlı biçimde erişmesini sağlayacaktır.
+
+Teknik Kapsam ve Mimari Yapı
+1. Veri Toplama ve Akıllı Filtreleme Katmanı
+
+Hedef kaynaklardaki (Kariyer Kapısı, İŞKUR, Resmî Gazete) güncel ilan sayfalarının ve ekli duyuru belgelerinin otomatik olarak taranması.
+
+İlan içeriklerinde il bazında "Balıkesir" ve nitelik bazında "KPSS P94" (Ortaöğretim) koşullarının kural tabanlı metin analiziyle doğrulanması.
+
+2. Sunucusuz Arka Uç ve Bildirim Altyapısı (Firebase)
+
+Cloud Scheduler: Tarama fonksiyonunu 5 saatlik sabit aralıklarla otonom olarak tetikler.
+
+Cloud Functions: Veriyi çeker, benzersiz ilan kimliği (hash/ID) üreterek daha önce kaydedilmiş ilanlarla karşılaştırır ve mükerrer bildirim oluşmasını engeller.
+
+Cloud Firestore: Doğrulanan yeni ilanları; kurum adı, pozisyon, ilan tarihi, son başvuru tarihi, özet şartlar ve kaynak URL alanlarıyla yapılandırılmış biçimde depolar.
+
+Firebase Cloud Messaging (FCM): Veritabanına yeni bir ilan eklendiği anda tetiklenerek uygulamaya kayıtlı Android cihazlara derin bağlantılı (deep-link) anlık bildirim gönderir.
+
+3. Android İstemci ve Arayüz Standardı (Apple-Style UI/UX)
+
+Görsel Hiyerarşi ve Minimalizm: Karmaşık menülerden arındırılmış, yüksek kontrastlı tipografi ve ferah kart tasarımlarına dayalı modern arayüz.
+
+İşlevsel Akış: Gelen bildirime tıklandığında doğrudan ilgili ilanın özet detay kartının açılması, geçmiş ilanların kronolojik olarak listelenmesi ve tek dokunuşla resmi başvuru portalına yönlendirme sağlanması.
+
+4. Sistem Güvenilirliği ve Otonom Çalışma
+
+Hedef web sitelerindeki geçici erişim kesintilerine veya yapısal değişikliklere karşı hata yakalama (error handling), yeniden deneme (retry) ve çalışma günlüğü (logging) mekanizmalarının entegre edilmesi.

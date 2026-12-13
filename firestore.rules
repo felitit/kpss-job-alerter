@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // İlanlar herkese açık okunur. Yazma: GitHub Actions (Admin SDK, kuralları atlar).
+    // Ek olarak Android uygulaması, Kariyer Kapısı taramasını telefondan yapıp YENİ ilan oluşturabilir
+    // (yalnızca create; güncelleme/silme yok; alanlar, tipler ve kaynak doğrulanır).
+    match /ilanlar/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(
+                         ['kurumAdi', 'pozisyon', 'ilanTarihi', 'sonBasvuruTarihi', 'ozetSartlar', 'kaynakUrl', 'kaynak',
+                          'il', 'iller', 'ilKodlari', 'puanTurleri', 'createdAt'])
+                    && request.resource.data.keys().hasAll(
+                         ['kurumAdi', 'pozisyon', 'ilanTarihi', 'ozetSartlar', 'kaynakUrl', 'kaynak',
+                          'il', 'iller', 'ilKodlari', 'puanTurleri', 'createdAt'])
+                    && request.resource.data.kaynak == 'kariyerkapisi'
+                    && request.resource.data.il is string && request.resource.data.il.size() < 100
+                    && request.resource.data.iller is list && request.resource.data.iller.size() <= 81
+                    && request.resource.data.ilKodlari is list && request.resource.data.ilKodlari.size() >= 1
+                    && request.resource.data.ilKodlari.size() <= 81
+                    && request.resource.data.puanTurleri is list && request.resource.data.puanTurleri.size() >= 1
+                    && request.resource.data.puanTurleri.size() <= 30
+                    && request.resource.data.kurumAdi is string && request.resource.data.kurumAdi.size() < 300
+                    && request.resource.data.pozisyon is string && request.resource.data.pozisyon.size() < 500
+                    && request.resource.data.ozetSartlar is string && request.resource.data.ozetSartlar.size() < 1000
+                    && request.resource.data.kaynakUrl is string
+                    && request.resource.data.kaynakUrl.matches('https://kariyerkapisi\\.gov\\.tr/.*')
+                    && request.resource.data.ilanTarihi is timestamp
+                    && (request.resource.data.get('sonBasvuruTarihi', null) == null || request.resource.data.get('sonBasvuruTarihi', null) is timestamp)
+                    && request.resource.data.createdAt == request.time
+                    && id.matches('[0-9a-f]{40}');
+      allow update, delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

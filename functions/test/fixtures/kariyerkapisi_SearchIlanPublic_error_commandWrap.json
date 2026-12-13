@@ -1,0 +1,1 @@
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"Il":["The Il field is required."],"IlanTuru":["The IlanTuru field is required."],"SearchText":["The SearchText field is required."]},"traceId":"00-981c2fc7cb79eba580a75968d4ebb7d3-b0d6b44a4de9f0d0-00"}
